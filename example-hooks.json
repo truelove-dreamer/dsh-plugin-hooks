@@ -1,0 +1,25 @@
+{
+  "hooks": [
+    {
+      "id": "lint-after-edit",
+      "event": "post-tool",
+      "tools": ["edit", "write"],
+      "command": "npm run lint -- --quiet",
+      "timeoutMs": 30000
+    },
+    {
+      "id": "test-on-bash",
+      "event": "post-tool",
+      "tools": ["bash", "pwsh"],
+      "command": "npm test",
+      "timeoutMs": 60000
+    },
+    {
+      "id": "guard-prod-deploy",
+      "event": "pre-tool",
+      "tools": ["bash"],
+      "command": "node guard.js",
+      "enabled": false
+    }
+  ]
+}
